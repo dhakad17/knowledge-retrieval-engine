@@ -11,7 +11,8 @@ documents = [
     "FAISS is a library for efficient similarity search.",
     "OpenAI provides powerful language models.",
     "Python is widely used in AI and machine learning.",
-    "Arxiv contains research papers on artificial intelligence."
+    "Arxiv contains research papers on artificial intelligence.",
+    "My name is rohit and I am a software engineer."
 ]
 
 # Generate embeddings
@@ -21,6 +22,8 @@ print(f"Document embeddings generated. {document_embeddings}")
 
 # Convert to float32
 embedding_matrix = np.array(document_embeddings).astype("float32")
+
+print(f"Document embeddings matrix. {embedding_matrix}")
 
 # Create FAISS index
 dimension = embedding_matrix.shape[1]
@@ -33,7 +36,7 @@ index.add(embedding_matrix)
 print(f"Total documents indexed: {index.ntotal}")
 
 # User query
-query = "Tell me about AI frameworks"
+query = " what does rohit do?"
 
 # Generate query embedding
 query_embedding = model.encode([query])
@@ -44,7 +47,8 @@ query_vector = np.array(query_embedding).astype("float32")
 k = 2
 
 distances, indices = index.search(query_vector, k)
-
+print (f"Distances: {distances}\n")
+print (f"Indices: {indices}\n")
 print("\nTop matching documents:\n")
 
 for i in indices[0]:
